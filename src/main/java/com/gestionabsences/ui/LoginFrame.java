@@ -6,16 +6,29 @@ import com.gestionabsences.model.Responsable;
 import com.gestionabsences.service.AuthService;
 
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 /**
- * Fenêtre de connexion - INTERFACE SIMPLE
+ * Fenetre de connexion - INTERFACE MODERNE avec SCROLL
  */
 public class LoginFrame extends JFrame {
     
+    private static final Color PRIMARY_COLOR = new Color(79, 70, 229);
+    private static final Color PRIMARY_DARK = new Color(55, 48, 163);
+    private static final Color BG_COLOR = new Color(249, 250, 251);
+    private static final Color CARD_COLOR = new Color(255, 255, 255);
+    private static final Color TEXT_PRIMARY = new Color(17, 24, 39);
+    private static final Color TEXT_SECONDARY = new Color(107, 114, 128);
+    private static final Color BORDER_COLOR = new Color(209, 213, 219);
+    
     private JTextField loginField;
     private JPasswordField passwordField;
-    private JComboBox<String> typeCombo;
+    private JRadioButton etudiantRadio;
+    private JRadioButton enseignantRadio;
+    private JRadioButton responsableRadio;
     private JButton loginButton;
     private AuthService authService;
     
@@ -26,164 +39,243 @@ public class LoginFrame extends JFrame {
     
     private void initComponents() {
         setTitle("Connexion - Gestion des Absences FST");
-        setSize(500, 400);
+        setSize(400, 520);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+        setResizable(false);
         
-        // Panel principal
-        JPanel mainPanel = new JPanel();
-        mainPanel.setLayout(new GridLayout(6, 1, 15, 15));
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(30, 50, 30, 50));
-        mainPanel.setBackground(new Color(245, 245, 250));
+        // Panel principal centre
+        JPanel mainPanel = new JPanel(new BorderLayout());
+        mainPanel.setBackground(BG_COLOR);
         
-        // Titre avec style rétro
-        JLabel titleLabel = new JLabel("╔════════════════════════════════╗", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Courier New", Font.BOLD, 14));
-        titleLabel.setForeground(new Color(60, 60, 120));
-        mainPanel.add(titleLabel);
+        // === HEADER ===
+        JPanel headerPanel = new JPanel();
+        headerPanel.setLayout(new GridBagLayout());
+        headerPanel.setBackground(PRIMARY_COLOR);
+        headerPanel.setPreferredSize(new Dimension(400, 70));
         
-        JLabel titleLabel2 = new JLabel("║  GESTION DES ABSENCES - FST  ║", SwingConstants.CENTER);
-        titleLabel2.setFont(new Font("Courier New", Font.BOLD, 18));
-        titleLabel2.setForeground(new Color(60, 60, 120));
+        JPanel headerContent = new JPanel();
+        headerContent.setLayout(new BoxLayout(headerContent, BoxLayout.Y_AXIS));
+        headerContent.setOpaque(false);
         
-        JLabel titleLabel3 = new JLabel("╚════════════════════════════════╝", SwingConstants.CENTER);
-        titleLabel3.setFont(new Font("Courier New", Font.BOLD, 14));
-        titleLabel3.setForeground(new Color(60, 60, 120));
+        JLabel titleLabel = new JLabel("GESTION DES ABSENCES");
+        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        titleLabel.setForeground(Color.WHITE);
+        titleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        headerContent.add(titleLabel);
         
-        JPanel titlePanel = new JPanel(new GridLayout(3, 1));
-        titlePanel.setBackground(new Color(245, 245, 250));
-        titlePanel.add(titleLabel);
-        titlePanel.add(titleLabel2);
-        titlePanel.add(titleLabel3);
-        mainPanel.add(titlePanel);
+        JLabel subtitleLabel = new JLabel("FST - Faculte des Sciences de Tunis");
+        subtitleLabel.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        subtitleLabel.setForeground(new Color(199, 210, 254));
+        subtitleLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        headerContent.add(subtitleLabel);
+        
+        headerPanel.add(headerContent);
+        mainPanel.add(headerPanel, BorderLayout.NORTH);
+        
+        // === FORMULAIRE CENTRE ===
+        JPanel centerWrapper = new JPanel(new GridBagLayout());
+        centerWrapper.setBackground(BG_COLOR);
+        
+        JPanel formPanel = new JPanel();
+        formPanel.setLayout(new BoxLayout(formPanel, BoxLayout.Y_AXIS));
+        formPanel.setBackground(CARD_COLOR);
+        formPanel.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(BORDER_COLOR, 1),
+            new EmptyBorder(20, 30, 20, 30)
+        ));
+        formPanel.setPreferredSize(new Dimension(340, 350));
+        
+        // Titre
+        JLabel formTitle = new JLabel("Connexion");
+        formTitle.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        formTitle.setForeground(TEXT_PRIMARY);
+        formTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+        formPanel.add(formTitle);
+        formPanel.add(Box.createVerticalStrut(15));
         
         // Login
-        JPanel loginPanel = new JPanel(new GridLayout(1, 2, 10, 0));
-        loginPanel.setBackground(new Color(245, 245, 250));
-        JLabel loginLabel = new JLabel("► Login:");
-        loginLabel.setFont(new Font("Courier New", Font.BOLD, 14));
-        loginLabel.setForeground(new Color(60, 60, 120));
-        loginPanel.add(loginLabel);
+        JLabel loginLabel = new JLabel("Identifiant :");
+        loginLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        loginLabel.setForeground(TEXT_PRIMARY);
+        loginLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        formPanel.add(loginLabel);
+        formPanel.add(Box.createVerticalStrut(5));
+        
         loginField = new JTextField();
-        loginField.setFont(new Font("Courier New", Font.PLAIN, 13));
+        loginField.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        loginField.setMaximumSize(new Dimension(280, 32));
+        loginField.setPreferredSize(new Dimension(280, 32));
         loginField.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(100, 100, 150), 2),
-            BorderFactory.createEmptyBorder(5, 10, 5, 10)));
-        loginPanel.add(loginField);
-        mainPanel.add(loginPanel);
+            BorderFactory.createLineBorder(BORDER_COLOR, 1),
+            new EmptyBorder(5, 8, 5, 8)
+        ));
+        loginField.setAlignmentX(Component.CENTER_ALIGNMENT);
+        formPanel.add(loginField);
+        formPanel.add(Box.createVerticalStrut(10));
         
         // Password
-        JPanel passwordPanel = new JPanel(new GridLayout(1, 2, 10, 0));
-        passwordPanel.setBackground(new Color(245, 245, 250));
-        JLabel passwordLabel = new JLabel("► Mot de passe:");
-        passwordLabel.setFont(new Font("Courier New", Font.BOLD, 14));
-        passwordLabel.setForeground(new Color(60, 60, 120));
-        passwordPanel.add(passwordLabel);
-        passwordField = new JPasswordField();
-        passwordField.setFont(new Font("Courier New", Font.PLAIN, 13));
-        passwordField.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(100, 100, 150), 2),
-            BorderFactory.createEmptyBorder(5, 10, 5, 10)));
-        passwordPanel.add(passwordField);
-        mainPanel.add(passwordPanel);
+        JLabel passwordLabel = new JLabel("Mot de passe :");
+        passwordLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        passwordLabel.setForeground(TEXT_PRIMARY);
+        passwordLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        formPanel.add(passwordLabel);
+        formPanel.add(Box.createVerticalStrut(5));
         
-        // Type d'utilisateur
-        JPanel typePanel = new JPanel(new GridLayout(1, 2, 10, 0));
-        typePanel.setBackground(new Color(245, 245, 250));
-        JLabel typeLabel = new JLabel("► Je suis:");
-        typeLabel.setFont(new Font("Courier New", Font.BOLD, 14));
-        typeLabel.setForeground(new Color(60, 60, 120));
-        typePanel.add(typeLabel);
-        typeCombo = new JComboBox<>(new String[]{"Étudiant", "Enseignant", "Responsable"});
-        typeCombo.setFont(new Font("Courier New", Font.PLAIN, 13));
-        typeCombo.setBorder(BorderFactory.createLineBorder(new Color(100, 100, 150), 2));
-        typePanel.add(typeCombo);
-        mainPanel.add(typePanel);
+        passwordField = new JPasswordField();
+        passwordField.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        passwordField.setMaximumSize(new Dimension(280, 32));
+        passwordField.setPreferredSize(new Dimension(280, 32));
+        passwordField.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(BORDER_COLOR, 1),
+            new EmptyBorder(5, 8, 5, 8)
+        ));
+        passwordField.setAlignmentX(Component.CENTER_ALIGNMENT);
+        formPanel.add(passwordField);
+        formPanel.add(Box.createVerticalStrut(12));
+        
+        // Type selection
+        JLabel typeLabel = new JLabel("Je suis un(e) :");
+        typeLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        typeLabel.setForeground(TEXT_PRIMARY);
+        typeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        formPanel.add(typeLabel);
+        formPanel.add(Box.createVerticalStrut(8));
+        
+        // Radio buttons panel
+        JPanel radioPanel = new JPanel();
+        radioPanel.setLayout(new BoxLayout(radioPanel, BoxLayout.Y_AXIS));
+        radioPanel.setBackground(new Color(243, 244, 246));
+        radioPanel.setBorder(new EmptyBorder(8, 15, 8, 15));
+        radioPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        radioPanel.setMaximumSize(new Dimension(280, 80));
+        
+        ButtonGroup typeGroup = new ButtonGroup();
+        
+        etudiantRadio = new JRadioButton("Etudiant");
+        etudiantRadio.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        etudiantRadio.setBackground(new Color(243, 244, 246));
+        etudiantRadio.setSelected(true);
+        
+        enseignantRadio = new JRadioButton("Enseignant");
+        enseignantRadio.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        enseignantRadio.setBackground(new Color(243, 244, 246));
+        
+        responsableRadio = new JRadioButton("Responsable (Admin)");
+        responsableRadio.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        responsableRadio.setBackground(new Color(243, 244, 246));
+        
+        typeGroup.add(etudiantRadio);
+        typeGroup.add(enseignantRadio);
+        typeGroup.add(responsableRadio);
+        
+        radioPanel.add(etudiantRadio);
+        radioPanel.add(enseignantRadio);
+        radioPanel.add(responsableRadio);
+        
+        formPanel.add(radioPanel);
+        formPanel.add(Box.createVerticalStrut(15));
         
         // Bouton connexion
-        loginButton = new JButton("[ CONNEXION ]");
-        loginButton.setFont(new Font("Courier New", Font.BOLD, 16));
-        loginButton.setBackground(new Color(80, 80, 160));
+        loginButton = new JButton("SE CONNECTER");
+        loginButton.setFont(new Font("Segoe UI", Font.BOLD, 13));
         loginButton.setForeground(Color.WHITE);
-        loginButton.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(new Color(60, 60, 120), 3),
-            BorderFactory.createEmptyBorder(10, 20, 10, 20)));
+        loginButton.setBackground(PRIMARY_COLOR);
+        loginButton.setMaximumSize(new Dimension(280, 38));
+        loginButton.setPreferredSize(new Dimension(280, 38));
+        loginButton.setBorder(new EmptyBorder(10, 20, 10, 20));
         loginButton.setFocusPainted(false);
+        loginButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        loginButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        loginButton.setOpaque(true);
+        
+        loginButton.addMouseListener(new MouseAdapter() {
+            public void mouseEntered(MouseEvent e) {
+                loginButton.setBackground(PRIMARY_DARK);
+            }
+            public void mouseExited(MouseEvent e) {
+                loginButton.setBackground(PRIMARY_COLOR);
+            }
+        });
+        
         loginButton.addActionListener(e -> handleLogin());
-        mainPanel.add(loginButton);
+        formPanel.add(loginButton);
+        
+        centerWrapper.add(formPanel);
+        mainPanel.add(centerWrapper, BorderLayout.CENTER);
+        
+        // Footer
+        JPanel footerPanel = new JPanel();
+        footerPanel.setBackground(BG_COLOR);
+        footerPanel.setPreferredSize(new Dimension(400, 30));
+        
+        JLabel footerLabel = new JLabel("2026 FST Tunis");
+        footerLabel.setFont(new Font("Segoe UI", Font.PLAIN, 10));
+        footerLabel.setForeground(TEXT_SECONDARY);
+        footerPanel.add(footerLabel);
+        
+        mainPanel.add(footerPanel, BorderLayout.SOUTH);
         
         add(mainPanel);
+        
+        getRootPane().setDefaultButton(loginButton);
     }
     
     private void handleLogin() {
-        String login = loginField.getText();
+        String login = loginField.getText().trim();
         String password = new String(passwordField.getPassword());
-        String type = (String) typeCombo.getSelectedItem();
         
         if (login.isEmpty() || password.isEmpty()) {
-            JOptionPane.showMessageDialog(this, 
-                "Veuillez remplir tous les champs!", 
-                "Erreur", 
-                JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Veuillez remplir tous les champs!", "Erreur", JOptionPane.ERROR_MESSAGE);
             return;
         }
         
-        if (type.equals("Enseignant")) {
-            Enseignant enseignant = authService.loginEnseignant(login, password);
-            if (enseignant != null) {
-                JOptionPane.showMessageDialog(this, 
-                    "Bienvenue " + enseignant.getNomComplet(), 
-                    "Succès", 
-                    JOptionPane.INFORMATION_MESSAGE);
-                this.dispose();
-                new MenuEnseignantFrame(enseignant).setVisible(true);
-            } else {
-                JOptionPane.showMessageDialog(this, 
-                    "Login ou mot de passe incorrect!", 
-                    "Erreur", 
-                    JOptionPane.ERROR_MESSAGE);
-            }
-        } else if (type.equals("Étudiant")) {
-            Etudiant etudiant = authService.loginEtudiant(login, password);
-            if (etudiant != null) {
-                JOptionPane.showMessageDialog(this, 
-                    "Bienvenue " + etudiant.getNomComplet(), 
-                    "Succès", 
-                    JOptionPane.INFORMATION_MESSAGE);
-                this.dispose();
-                new MenuEtudiantFrame(etudiant).setVisible(true);
-            } else {
-                JOptionPane.showMessageDialog(this, 
-                    "Login ou mot de passe incorrect!", 
-                    "Erreur", 
-                    JOptionPane.ERROR_MESSAGE);
-            }
-        } else if (type.equals("Responsable")) {
-            Responsable responsable = authService.loginResponsable(login, password);
-            if (responsable != null) {
-                JOptionPane.showMessageDialog(this, 
-                    "Bienvenue Admin " + responsable.getNomComplet(), 
-                    "Succès", 
-                    JOptionPane.INFORMATION_MESSAGE);
-                this.dispose();
-                new MenuResponsableFrame(responsable).setVisible(true);
-            } else {
-                JOptionPane.showMessageDialog(this, 
-                    "Login ou mot de passe incorrect!", 
-                    "Erreur", 
-                    JOptionPane.ERROR_MESSAGE);
-            }
-        } else {
-            JOptionPane.showMessageDialog(this, 
-                "Type d'utilisateur inconnu", 
-                "Erreur", 
-                JOptionPane.ERROR_MESSAGE);
+        String type = "Etudiant";
+        if (enseignantRadio.isSelected()) type = "Enseignant";
+        if (responsableRadio.isSelected()) type = "Responsable";
+        
+        switch (type) {
+            case "Enseignant":
+                Enseignant enseignant = authService.loginEnseignant(login, password);
+                if (enseignant != null) {
+                    JOptionPane.showMessageDialog(this, "Bienvenue Prof. " + enseignant.getNomComplet(), "Succes", JOptionPane.INFORMATION_MESSAGE);
+                    this.dispose();
+                    new MenuEnseignantFrame(enseignant).setVisible(true);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Identifiant ou mot de passe incorrect!", "Erreur", JOptionPane.ERROR_MESSAGE);
+                }
+                break;
+                
+            case "Etudiant":
+                Etudiant etudiant = authService.loginEtudiant(login, password);
+                if (etudiant != null) {
+                    JOptionPane.showMessageDialog(this, "Bienvenue " + etudiant.getNomComplet(), "Succes", JOptionPane.INFORMATION_MESSAGE);
+                    this.dispose();
+                    new MenuEtudiantFrame(etudiant).setVisible(true);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Identifiant ou mot de passe incorrect!", "Erreur", JOptionPane.ERROR_MESSAGE);
+                }
+                break;
+                
+            case "Responsable":
+                Responsable responsable = authService.loginResponsable(login, password);
+                if (responsable != null) {
+                    JOptionPane.showMessageDialog(this, "Bienvenue Admin " + responsable.getNomComplet(), "Succes", JOptionPane.INFORMATION_MESSAGE);
+                    this.dispose();
+                    new MenuResponsableFrame(responsable).setVisible(true);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Identifiant ou mot de passe incorrect!", "Erreur", JOptionPane.ERROR_MESSAGE);
+                }
+                break;
         }
     }
     
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            new LoginFrame().setVisible(true);
-        });
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        SwingUtilities.invokeLater(() -> new LoginFrame().setVisible(true));
     }
 }

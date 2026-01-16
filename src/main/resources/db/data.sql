@@ -83,29 +83,29 @@ INSERT INTO Etudiant (nom, prenom, login, pwd, email, id_classe) VALUES
 -- =============================================
 -- Correspondance Enseignant-Matière-Classe
 -- =============================================
--- Enseignant 1 (MARTIN Jean) - Java
+-- Enseignant 1 (GUESMI Mohamed) - Java
 INSERT INTO Correspondance (id_enseignant, id_matiere, id_classe) VALUES
 (1, 1, 1), -- Java pour L1-INFO-A
 (1, 1, 2); -- Java pour L1-INFO-B
 
--- Enseignant 2 (BERNARD Sophie) - BDD
+-- Enseignant 2 (GHARBI Sonia) - BDD
 INSERT INTO Correspondance (id_enseignant, id_matiere, id_classe) VALUES
 (2, 2, 1), -- BDD pour L1-INFO-A
 (2, 2, 3); -- BDD pour L2-INFO-A
 
--- Enseignant 3 (DUBOIS Pierre) - Algorithmes
+-- Enseignant 3 (BOUAZIZ Karim) - Algorithmes
 INSERT INTO Correspondance (id_enseignant, id_matiere, id_classe) VALUES
 (3, 3, 1), -- Algo pour L1-INFO-A
 (3, 3, 2), -- Algo pour L1-INFO-B
 (3, 3, 3); -- Algo pour L2-INFO-A
 
--- Enseignant 4 (LAURENT Claire) - Dev Web
+-- Enseignant 4 (JEBALI Leila) - Dev Web
 INSERT INTO Correspondance (id_enseignant, id_matiere, id_classe) VALUES
 (4, 4, 2), -- Web pour L1-INFO-B
 (4, 4, 3), -- Web pour L2-INFO-A
 (4, 4, 4); -- Web pour L3-INFO-A
 
--- Enseignant 5 (SIMON Marc) - Réseaux et Systèmes
+-- Enseignant 5 (KHEMIRI Hichem) - Réseaux et Systèmes
 INSERT INTO Correspondance (id_enseignant, id_matiere, id_classe) VALUES
 (5, 5, 3), -- Réseaux pour L2-INFO-A
 (5, 6, 3), -- Systèmes pour L2-INFO-A
