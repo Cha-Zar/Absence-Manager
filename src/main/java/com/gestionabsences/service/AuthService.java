@@ -9,9 +9,7 @@ import com.gestionabsences.model.Responsable;
 
 import java.sql.SQLException;
 
-/**
- * Service d'authentification - SIMPLE
- */
+//Service d'authentification 
 public class AuthService {
     
     private EtudiantDAO etudiantDAO;
@@ -24,9 +22,7 @@ public class AuthService {
         this.responsableDAO = new ResponsableDAO();
     }
     
-    /**
-     * Authentifier un étudiant
-     */
+    //Authentifier un étudiant
     public Etudiant loginEtudiant(String login, String password) {
         try {
             Etudiant etudiant = etudiantDAO.findByLogin(login);
@@ -39,9 +35,7 @@ public class AuthService {
         return null;
     }
     
-    /**
-     * Authentifier un enseignant
-     */
+    //Authentifier un enseignant
     public Enseignant loginEnseignant(String login, String password) {
         try {
             Enseignant enseignant = enseignantDAO.findByLogin(login);
@@ -54,9 +48,7 @@ public class AuthService {
         return null;
     }
     
-    /**
-     * Authentifier un responsable/admin
-     */
+    //Authentifier un responsable/admin
     public Responsable loginResponsable(String login, String password) {
         try {
             Responsable responsable = responsableDAO.findByLogin(login);
@@ -69,3 +61,4 @@ public class AuthService {
         return null;
     }
 }
+
